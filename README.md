@@ -89,7 +89,7 @@ Primero actualiza yt-dlp y luego hace `./ab programar --dias 14`, `./ab web-sync
 - **YouTube · "confirma que no eres un bot"**: si se descargan muchos videos seguidos, YouTube bloquea las descargas unas horas. El programa no se cae: sigue con lo que ya tiene y lo demás lo intenta después. Hay pausas de 8–25 s entre descargas y se usan las cookies de Chrome (`cookies_navegador: chrome`). **Importante:** el perfil principal de Chrome ("Persona 1") debe tener YouTube con la sesión iniciada; si no, las cookies no sirven y el bloqueo sigue.
 - **YouTube · "Requested format is not available"**: YouTube cambió algo y yt-dlp quedó viejo (pasó del 1 al 8 de diciembre de 2026: no se programó nada). La corrida automática ya actualiza yt-dlp cada día; a mano: `.venv/bin/pip install -U "yt-dlp[default]"`. Para recuperar días que ya pasaron: `./ab programar --desde AAAA-MM-DD --hasta AAAA-MM-DD --ahora` (lo que ya pasó se publica de inmediato y lo demás queda a las 6:00).
 - **Facebook**: solo se programa hasta 28 días adelante.
-- **Audios**: se guardan los de los últimos 60 días en Vercel Blob (~11 MB por día, unos 680 MB de 1 GB gratis; ~10 GB de descargas al mes). Solo se borran al correr `./ab web-sync`; Vercel no borra nada por su cuenta. Si se llena, la página usa YouTube automáticamente. Si crece mucho la audiencia, conviene pasarlos a Cloudflare R2.
+- **Audios**: se guardan los de los últimos 30 días (y los próximos 15) en Vercel Blob (~11 MB por día, unos 500 MB de 1 GB gratis). Solo se borran al correr `./ab web-sync`; Vercel no borra nada por su cuenta. Si se llena, la página usa YouTube automáticamente. Si crece mucho la audiencia, conviene pasarlos a Cloudflare R2.
 - **Node**: el subidor de audios necesita Node 18 o más nuevo; lo busca solo en `~/.nvm` aunque el `node` por defecto sea viejo.
 
 ## Configuración (una sola vez)
@@ -112,7 +112,7 @@ audiobiblias/
   seleccion.py            qué video toca cada día (plan de lectura, saltos de capítulo)
   descarga.py             yt-dlp (mp4 H.264, máx. 1080p) con pausas y manejo de bloqueos
   youtube.py · facebook.py  subida programada
-  audio.py                audios AAC 48 kbps → Vercel Blob (borra los de más de 60 días)
+  audio.py                audios AAC 48 kbps → Vercel Blob (borra los de más de 30 días)
   web.py                  calendario y archivo del año → página (/api/sync)
   reflexiones.py          videos de la página de Facebook Audio Biblia → sección Reflexiones
   transcripciones.py      subtítulos automáticos de Niños → «Lee la historia» y buscador
